@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Threading;
 using TidePet.Native;
 
 namespace TidePet.UI;
@@ -19,6 +20,8 @@ internal sealed class PetMenuWindow : Window
     private static readonly SolidColorBrush HoverBrush = new(Color.FromRgb(0x1C, 0x4A, 0x4B));
     private bool _closing;
     private bool _hasActivated;
+    private bool _prevAnyMouseDown;
+    private readonly DispatcherTimer _outsideTimer;
 
     internal TrayManager.TrayCommand Command { get; private set; } = TrayManager.TrayCommand.None;
 
@@ -63,6 +66,11 @@ internal sealed class PetMenuWindow : Window
         Activated += (_, _) => _hasActivated = true;
         Deactivated += OnDeactivated;
         PreviewKeyDown += OnPreviewKeyDown;
+
+        // 不依赖窗口激活的兜底：即使前台锁导致菜单没抢到焦点，点到窗口外也会关闭。
+        _outsideTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
+        _outsideTimer.Tick += OnOutsideTimerTick;
+        Closed += (_, _) => _outsideTimer.Stop();
     }
 
     private void AddItem(Panel panel, string text, TrayManager.TrayCommand command)
@@ -135,6 +143,39 @@ internal sealed class PetMenuWindow : Window
         }
     }
 
+    private void OnOutsideTimerTick(object? sender, EventArgs e)
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        bool anyDown = (Win32Api.GetAsyncKeyState(0x01) & 0x8000) != 0 || (Win32Api.GetAsyncKeyState(0x02) & 0x8000) != 0;
+        if (anyDown && !_prevAnyMouseDown && !IsCursorInsideWindow())
+        {
+            _closing = true;
+            Close();
+            return;
+        }
+
+        _prevAnyMouseDown = anyDown;
+    }
+
+    private bool IsCursorInsideWindow()
+    {
+        if (!Win32Api.GetCursorPos(out Win32Api.Point cursor))
+        {
+            return false;
+        }
+
+        if (!Win32Api.GetWindowRect(new WindowInteropHelper(this).Handle, out Win32Api.Rect rect))
+        {
+            return false;
+        }
+
+        return cursor.X >= rect.Left && cursor.X <= rect.Right && cursor.Y >= rect.Top && cursor.Y <= rect.Bottom;
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         UpdateLayout();
@@ -142,6 +183,8 @@ internal sealed class PetMenuWindow : Window
         if (hwnd == IntPtr.Zero || !Win32Api.GetCursorPos(out Win32Api.Point cursor))
         {
             Opacity = 1d;
+            _ = Activate();
+            _outsideTimer.Start();
             return;
         }
 
@@ -160,7 +203,11 @@ internal sealed class PetMenuWindow : Window
         }
 
         Opacity = 1d;
+        _ = TrayApi.SetForegroundWindow(hwnd);
+        _ = Win32Api.PostMessage(hwnd, 0x0000, IntPtr.Zero, IntPtr.Zero);
         _ = Activate();
         _ = Focus();
+        _prevAnyMouseDown = (Win32Api.GetAsyncKeyState(0x01) & 0x8000) != 0 || (Win32Api.GetAsyncKeyState(0x02) & 0x8000) != 0;
+        _outsideTimer.Start();
     }
 }

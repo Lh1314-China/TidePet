@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -184,7 +185,7 @@ public partial class PetWindow : Window
     /// </summary>
     private void ShowContextMenuSafe()
     {
-        if (_tray is null || _menuOpen)
+        if (_tray is null || _menuOpen || _leftDown)
         {
             return;
         }
@@ -202,19 +203,16 @@ public partial class PetWindow : Window
 
     private void OpenContextMenu()
     {
+        TrayManager.TrayCommand command = TrayManager.TrayCommand.None;
         try
         {
             PetMenuWindow menu = new(_app.Settings.ClickThrough);
             _ = menu.ShowDialog();
-            TrayManager.TrayCommand command = menu.Command;
-            if (command != TrayManager.TrayCommand.None)
-            {
-                HandleCommand(command);
-            }
+            command = menu.Command;
         }
-        catch (Exception)
+        catch (Exception error)
         {
-            // 菜单窗口失败不能 crash 桌宠；保持宠物继续运行。
+            LogMenuError(error);
         }
         finally
         {
@@ -222,6 +220,36 @@ public partial class PetWindow : Window
             _rightPressOnBody = false;
             _pollPrevRightDown = true;
             _lastFrameSeconds = _clock.Elapsed.TotalSeconds;
+        }
+
+        if (command != TrayManager.TrayCommand.None)
+        {
+            try
+            {
+                HandleCommand(command);
+            }
+            catch (Exception error)
+            {
+                LogMenuError(error);
+            }
+        }
+    }
+
+    private static void LogMenuError(Exception error)
+    {
+        try
+        {
+            string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TidePet");
+            Directory.CreateDirectory(directory);
+            File.AppendAllText(Path.Combine(directory, "menu-error.log"), $"{DateTime.Now:o} {error}\n");
+        }
+        catch (IOException)
+        {
+            // 日志失败不能影响桌宠主循环。
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // 同上。
         }
     }
 
@@ -240,6 +268,14 @@ public partial class PetWindow : Window
         const int WmTrayCallback = TrayManager.TrayCallbackMessage;
         const int WmNcHitTest = 0x0084;
         const int WmCaptureChanged = 0x0215;
+
+        // 菜单窗口打开期间，宠物窗冻结，也不允许重新进入拖拽状态机；
+        // 否则在菜单上/宠物上按住左键会 SetCapture，关闭菜单后宠物位置跳变。
+        if (_menuOpen && (msg == WmLButtonDown || msg == WmMouseMove || msg == WmLButtonUp || msg == WmCaptureChanged))
+        {
+            handled = true;
+            return IntPtr.Zero;
+        }
 
         switch (msg)
         {
