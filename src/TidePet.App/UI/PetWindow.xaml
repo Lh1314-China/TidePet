@@ -1,0 +1,24 @@
+<Window x:Class="TidePet.UI.PetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:TidePet.UI"
+        Title="潮宠 TidePet"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ShowActivated="False"
+        Focusable="False"
+        ResizeMode="NoResize"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        Left="-20000"
+        Top="-20000"
+        Width="340"
+        Height="440">
+  <!--
+    不设 Background：窗口默认背景为空，透明像素天然鼠标穿透，只有已绘制像素参与命中测试（方案 §A1）。
+  -->
+  <ui:PetCanvas x:Name="PetSurface" />
+</Window>

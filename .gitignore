@@ -1,0 +1,25 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+publish/
+dist/
+
+# 本地设置与日志（绝不入库）
+settings.json
+settings.json.bak
+*.log
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 本地测试/临时
+*.tmp
+TestResults/

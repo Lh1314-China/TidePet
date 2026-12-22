@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "clips": {
+    "crawl": {
+      "file": "clips/crawl.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 3,
+      "frameCount": 3,
+      "durationsMs": [
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "crawl"
+    },
+    "intro": {
+      "file": "clips/intro.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 8,
+      "frameCount": 8,
+      "durationsMs": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.1,
+      "category": "intro"
+    },
+    "outro": {
+      "file": "clips/outro.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 8,
+      "frameCount": 8,
+      "durationsMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "outro"
+    },
+    "drag": {
+      "file": "clips/drag.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 1,
+      "frameCount": 1,
+      "durationsMs": [
+        120
+      ],
+      "loop": false,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "drag"
+    },
+    "fall": {
+      "file": "clips/fall.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 1,
+      "frameCount": 1,
+      "durationsMs": [
+        120
+      ],
+      "loop": false,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "fall"
+    },
+    "dizzy": {
+      "file": "clips/dizzy.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        200,
+        200
+      ],
+      "loop": false,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "dizzy"
+    },
+    "call": {
+      "file": "clips/call.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 6,
+      "frameCount": 6,
+      "durationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "call"
+    },
+    "toast_1": {
+      "file": "clips/toast_1.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        160,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "toast",
+      "tier": 1
+    },
+    "toast_2": {
+      "file": "clips/toast_2.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        160,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "toast",
+      "tier": 2
+    },
+    "toast_3": {
+      "file": "clips/toast_3.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        160,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "toast",
+      "tier": 3
+    },
+    "result_1_good": {
+      "file": "clips/result_1_good.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 1,
+      "mood": "good"
+    },
+    "result_1_bad": {
+      "file": "clips/result_1_bad.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 1,
+      "mood": "bad"
+    },
+    "result_2_good": {
+      "file": "clips/result_2_good.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 2,
+      "mood": "good"
+    },
+    "result_2_bad": {
+      "file": "clips/result_2_bad.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 2,
+      "mood": "bad"
+    },
+    "result_3_good": {
+      "file": "clips/result_3_good.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 3,
+      "mood": "good"
+    },
+    "result_3_bad": {
+      "file": "clips/result_3_bad.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 2,
+      "frameCount": 2,
+      "durationsMs": [
+        220,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "heightRatioToStanding": 1.0,
+      "category": "result",
+      "tier": 3,
+      "mood": "bad"
+    },
+    "dance_jump_1": {
+      "file": "clips/dance_jump_1.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 4,
+      "frameCount": 4,
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "music",
+      "beatsPerCycle": 1,
+      "accentFrameIndex": 2
+    },
+    "dance_jump_2": {
+      "file": "clips/dance_jump_2.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 4,
+      "frameCount": 4,
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "music",
+      "beatsPerCycle": 1,
+      "accentFrameIndex": 2
+    },
+    "dance_shake_1": {
+      "file": "clips/dance_shake_1.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 4,
+      "frameCount": 4,
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "music",
+      "beatsPerCycle": 2,
+      "accentFrameIndex": 0
+    },
+    "dance_shake_2": {
+      "file": "clips/dance_shake_2.png",
+      "frameWidth": 180,
+      "frameHeight": 240,
+      "cols": 4,
+      "frameCount": 4,
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "holdLast": false,
+      "heightRatioToStanding": 1.0,
+      "category": "music",
+      "beatsPerCycle": 2,
+      "accentFrameIndex": 0
+    }
+  }
+}

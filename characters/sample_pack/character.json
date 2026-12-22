@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "sample_pack",
+  "displayName": "示例团子",
+  "author": "TidePet 底座（示例素材）",
+  "version": "1.0.0",
+  "standingHeightPx": 160,
+  "anchor": "bottom-center"
+}

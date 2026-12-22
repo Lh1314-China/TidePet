@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "tidegirl",
+  "displayName": "涟漪 · 潮宠少女",
+  "author": "TidePet 原创角色组",
+  "version": "1.0.0",
+  "standingHeightPx": 160,
+  "anchor": "bottom-center"
+}

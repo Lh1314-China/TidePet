@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <RootNamespace>TidePet</RootNamespace>
+    <AssemblyName>TidePet</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!--
+      AllowUnsafeBlocks：Win32 P/Invoke 与字节缓冲需要。
+      EnableWindowsTargeting：允许在非 Windows 主机上编译 Windows 目标（CI 与交叉验证用）。
+      运行期零第三方 NuGet 依赖：本工程不引用任何 PackageReference。
+    -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationIcon />
+    <PublishSingleFile>true</PublishSingleFile>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TidePet.Core\TidePet.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      角色包随 exe 一起输出（bin/.../characters/），否则直接运行 bin 里的 TidePet.exe 时
+      AppContext.BaseDirectory/characters 不存在，永远只能回退占位团子。
+    -->
+    <Content Include="..\..\characters\**\*" Link="characters\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- TidePetRepository=owner/repo；CI 用 -p:TidePetRepository=${{ github.repository }} 覆盖 -->
+    <TidePetRepository Condition="'$(TidePetRepository)' == ''">Lh1314-China/TidePet</TidePetRepository>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="TidePetRepository" Value="$(TidePetRepository)" />
+  </ItemGroup>
+
+</Project>

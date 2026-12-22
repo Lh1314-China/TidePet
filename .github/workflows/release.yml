@@ -1,0 +1,81 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-package:
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore TidePet.sln
+
+      - name: Build（warnaserror 零警告）
+        run: dotnet build TidePet.sln -c Release --no-restore -warnaserror
+
+      - name: 逻辑层单测
+        run: dotnet test tests/TidePet.Core.Tests/TidePet.Core.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Publish 自包含单文件包
+        run: |
+          dotnet publish src/TidePet.App/TidePet.App.csproj -c Release -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:TidePetRepository=${{ github.repository }} `
+            -o dist/selfcontained
+
+      - name: Publish 依赖运行时单文件包
+        run: |
+          dotnet publish src/TidePet.App/TidePet.App.csproj -c Release -r win-x64 `
+            --self-contained false `
+            -p:PublishSingleFile=true `
+            -p:TidePetRepository=${{ github.repository }} `
+            -o dist/framework
+
+      - name: 组装压缩包与校验和
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}"
+          if ([string]::IsNullOrWhiteSpace($version) -or $version -eq "workflow_dispatch") {
+            $version = "0.1.0-dev"
+          }
+          ./tools/pack.ps1 -Version $version -SelfContainedDir dist/selfcontained -FrameworkDir dist/framework -OutputDir dist
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: tidepet-release
+          path: |
+            dist/*.zip
+            dist/checksums.txt
+          if-no-files-found: error
+
+      - name: 发布 Release（仅打 tag 时）
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "dist/TidePet-${{ github.ref_name }}-win-x64.zip" `
+            "dist/TidePet-${{ github.ref_name }}-win-x64-framework.zip" `
+            "dist/checksums.txt" `
+            --title "潮宠 TidePet ${{ github.ref_name }}" --generate-notes

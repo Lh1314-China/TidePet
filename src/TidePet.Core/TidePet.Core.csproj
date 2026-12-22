@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>TidePet</RootNamespace>
+    <AssemblyName>TidePet.Core</AssemblyName>
+    <!--
+      纯逻辑层（net10.0）：几何 / 状态机 / clips 解析 / BPM-DSP / 设置。
+      本工程不得引用 WPF、WinForms、Win32 或任何平台包；
+      平台能力（窗口扫描、音频采集、时钟、持久化）一律经 Contracts 注入。
+    -->
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+</Project>
