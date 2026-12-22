@@ -219,6 +219,8 @@ public partial class PetWindow : Window
             _menuOpen = false;
             _rightPressOnBody = false;
             _pollPrevRightDown = true;
+            // 用于点菜单/点外部关闭的那次左键可能仍按着，同步掉按下沿，避免下一帧误判成新拖拽。
+            _pollPrevLeftDown = (Win32Api.GetAsyncKeyState(0x01) & 0x8000) != 0;
             _lastFrameSeconds = _clock.Elapsed.TotalSeconds;
         }
 
@@ -243,13 +245,9 @@ public partial class PetWindow : Window
             Directory.CreateDirectory(directory);
             File.AppendAllText(Path.Combine(directory, "menu-error.log"), $"{DateTime.Now:o} {error}\n");
         }
-        catch (IOException)
+        catch (Exception)
         {
             // 日志失败不能影响桌宠主循环。
-        }
-        catch (UnauthorizedAccessException)
-        {
-            // 同上。
         }
     }
 

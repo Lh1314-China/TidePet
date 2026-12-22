@@ -150,7 +150,8 @@ internal sealed class PetMenuWindow : Window
             return;
         }
 
-        bool anyDown = (Win32Api.GetAsyncKeyState(0x01) & 0x8000) != 0 || (Win32Api.GetAsyncKeyState(0x02) & 0x8000) != 0;
+        // 低位 0x0001 表示“自上次调用以来按下过”，能捕获两次 80ms 轮询之间的极快点击。
+        bool anyDown = (Win32Api.GetAsyncKeyState(0x01) & 0x8001) != 0 || (Win32Api.GetAsyncKeyState(0x02) & 0x8001) != 0;
         if (anyDown && !_prevAnyMouseDown && !IsCursorInsideWindow())
         {
             _closing = true;
